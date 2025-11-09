@@ -1,0 +1,5 @@
+-std=gnu2y
+-g
+-I../raylib/include
+
+
