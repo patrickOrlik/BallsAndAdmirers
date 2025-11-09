@@ -41,13 +41,11 @@ Ball *init_ball_random(Ball *p) {
   
   p->posx = rand() % WIDTH;
   p->posy = rand() % HEIGHT;
-
-  p->velx = 0;
-  p->vely = 0;
-  while (p->velx == 0 && p->vely == 0) {
+  do {
     p->velx = (rand() % (2 * VEL_MAX + 1)) - VEL_MAX;
     p->vely = (rand() % (2 * VEL_MAX + 1)) - VEL_MAX;
-  }
+  }while (p->velx == 0 && p->vely == 0);
+
   p->radius = rand() % (RADIUS_MAX - RADIUS_MIN) + RADIUS_MIN;
 
   p->color = COLORS[rand() % sizeof(COLORS) / sizeof(COLORS[0])];
@@ -113,7 +111,7 @@ int main() {
   {
     BeginDrawing();
     update_elements();
-    ClearBackground(RAYWHITE);
+    ClearBackground(BLACK);
     EndDrawing();
   }
 }
